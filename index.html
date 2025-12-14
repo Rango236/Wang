@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习通 - 智慧学习平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Source Han Sans CN', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary-color: #2A6EBB; /* 学习通品牌蓝色 */
+            --secondary-color: #4A90E2; /* 次级蓝色 */
+            --accent-color: #FF6B35; /* 强调色橙色 */
+            --success-color: #34C759; /* 成功绿色 */
+            --warning-color: #FF9500; /* 警告橙色 */
+            --error-color: #FF3B30; /* 错误红色 */
+            --light-gray: #F5F5F7;
+            --medium-gray: #E5E5EA;
+            --dark-gray: #8E8E93;
+            --text-primary: #1D1D1F;
+            --text-secondary: #6E6E73;
+            --gradient-bg: linear-gradient(135deg, #2A6EBB 0%, #4A90E2 100%);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --sidebar-width: 250px;
+            --header-height: 70px;
+        }
+
+        body {
+            background: #f8f9fa;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 登录界面样式 */
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1000;
+            transition: opacity 0.5s ease;
+        }
+
+        .login-container.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .login-box {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            min-height: 700px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            background: white;
+        }
+
+        /* 左侧品牌区域 */
+        .brand-section {
+            flex: 1;
+            background: var(--gradient-bg);
+            color: white;
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -100px;
+            right: -100px;
+        }
+
+        .brand-section::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            bottom: -50px;
+            left: -50px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-icon {
+            font-size: 36px;
+            margin-right: 15px;
+            background: white;
+            color: var(--primary-color);
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .brand-content {
+            position: relative;
+            z-index: 1;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 18px;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            max-width: 400px;
+        }
+
+        .features {
+            margin-top: 40px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .feature-icon {
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+
+        .feature-text {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .copyright {
+            font-size: 14px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 右侧登录区域 */
+        .login-section {
+            flex: 1;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        .login-header {
+            margin-bottom: 40px;
+        }
+
+        .login-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .login-form {
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-gray);
+            font-size: 18px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(42, 110, 187, 0.1);
+        }
+
+        .form-control.error {
+            border-color: var(--error-color);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 13px;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+        }
+
+        .error-message i {
+            margin-right: 5px;
+        }
+
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox-container input {
+            display: none;
+        }
+
+        .checkmark {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 5px;
+            margin-right: 10px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-container input:checked + .checkmark {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-container input:checked + .checkmark::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--gradient-bg);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(42, 110, 187, 0.25);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(42, 110, 187, 0.35);
+        }
+
+        .login-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .login-btn i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .login-btn.loading {
+            background: var(--medium-gray);
+            cursor: not-allowed;
+        }
+
+        .login-btn.loading:hover {
+            transform: none;
+            box-shadow: 0 6px 20px rgba(42, 110, 187, 0.25);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 30px 0;
+            color: var(--dark-gray);
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--medium-gray);
+        }
+
+        .divider-text {
+            padding: 0 15px;
+            font-size: 14px;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid var(--medium-gray);
+            border-radius: 12px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+        }
+
+        .social-btn:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .social-btn i {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        .social-btn.qq i {
+            color: #12B7F5;
+        }
+
+        .social-btn.wechat i {
+            color: #07C160;
+        }
+
+        .social-btn.weibo i {
+            color: #E6162D;
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .register-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* 主界面样式 */
+        .main-container {
+            display: none;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+
+        .main-container.active {
+            display: block;
+        }
+
+        /* 顶部导航栏 */
+        .header {
+            height: var(--header-height);
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            margin-right: 40px;
+        }
+
+        .header-logo-icon {
+            font-size: 24px;
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .header-logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .search-box {
+            position: relative;
+            width: 400px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 20px 12px 50px;
+            border: 1px solid var(--medium-gray);
+            border-radius: 30px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: var(--light-gray);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(42, 110, 187, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--dark-gray);
+            font-size: 18px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-icon {
+            position: relative;
+            margin-left: 25px;
+            font-size: 20px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-icon:hover {
+            color: var(--primary-color);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--error-color);
+            color: white;
+            font-size: 11px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            margin-left: 25px;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: background 0.3s ease;
+        }
+
+        .user-profile:hover {
+            background: var(--light-gray);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            display: flex;
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        /* 侧边栏 */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: white;
+            border-right: 1px solid var(--medium-gray);
+            padding: 25px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .menu-item {
+            margin-bottom: 5px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 30px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .menu-link:hover, .menu-link.active {
+            background: rgba(42, 110, 187, 0.05);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .menu-link.active {
+            background: rgba(42, 110, 187, 0.1);
+            font-weight: 600;
+        }
+
+        .menu-icon {
+            font-size: 18px;
+            margin-right: 15px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-text {
+            flex-grow: 1;
+        }
+
+        .menu-badge {
+            background: var(--primary-color);
+            color: white;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .welcome-banner {
+            background: var(--gradient-bg);
+            color: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(42, 110, 187, 0.2);
+        }
+
+        .welcome-text h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-text p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .stats-cards {
+            display: flex;
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            min-width: 120px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* 课程卡片 */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .view-all {
+            color: var(--primary-color);
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .view-all i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .view-all:hover i {
+            transform: translateX(5px);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .course-image {
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .course-category {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--primary-color);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 30px;
+        }
+
+        .course-content {
+            padding: 20px;
+        }
+
+        .course-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .course-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .course-meta-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .course-meta-item i {
+            margin-right: 5px;
+            font-size: 14px;
+        }
+
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--light-gray);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-color);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .course-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--medium-gray);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* 通知和活动 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        .notifications-card, .activities-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .notification-item, .activity-item {
+            display: flex;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .notification-item:last-child, .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .notification-icon, .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 18px;
+        }
+
+        .notification-icon.system {
+            background: rgba(42, 110, 187, 0.1);
+            color: var(--primary-color);
+        }
+
+        .notification-icon.course {
+            background: rgba(52, 199, 89, 0.1);
+            color: var(--success-color);
+        }
+
+        .notification-icon.deadline {
+            background: rgba(255, 149, 0, 0.1);
+            color: var(--warning-color);
+        }
+
+        .activity-icon {
+            background: var(--light-gray);
+            color: var(--text-secondary);
+        }
+
+        .notification-content, .activity-content {
+            flex: 1;
+        }
+
+        .notification-title, .activity-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+
+        .notification-desc, .activity-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .notification-time, .activity-time {
+            font-size: 12px;
+            color: var(--dark-gray);
+        }
+
+        /* 反馈消息 */
+        .feedback-message {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            max-width: 400px;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+        }
+
+        .feedback-message.show {
+            transform: translateX(0);
+        }
+
+        .feedback-message.success {
+            background: white;
+            border-left: 5px solid var(--success-color);
+        }
+
+        .feedback-message.error {
+            background: white;
+            border-left: 5px solid var(--error-color);
+        }
+
+        .feedback-icon {
+            font-size: 24px;
+            margin-right: 15px;
+        }
+
+        .success .feedback-icon {
+            color: var(--success-color);
+        }
+
+        .error .feedback-icon {
+            color: var(--error-color);
+        }
+
+        .feedback-content h4 {
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .feedback-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .close-feedback {
+            background: none;
+            border: none;
+            color: var(--dark-gray);
+            font-size: 20px;
+            cursor: pointer;
+            margin-left: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .close-feedback:hover {
+            color: var(--text-primary);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .login-box {
+                flex-direction: column;
+                max-width: 500px;
+            }
+            
+            .brand-section {
+                padding: 40px 30px;
+            }
+            
+            .brand-title {
+                font-size: 32px;
+            }
+            
+            .login-section {
+                padding: 40px 30px;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+            
+            .social-btn {
+                margin: 5px 0;
+            }
+            
+            .sidebar {
+                width: 80px;
+            }
+            
+            .menu-text, .menu-badge {
+                display: none;
+            }
+            
+            .menu-link {
+                justify-content: center;
+                padding: 15px;
+                border-left: none;
+                border-radius: 10px;
+                margin: 0 10px 10px;
+            }
+            
+            .menu-link:hover, .menu-link.active {
+                border-left: none;
+                border-radius: 10px;
+            }
+            
+            .menu-icon {
+                margin-right: 0;
+                font-size: 20px;
+            }
+            
+            .search-box {
+                width: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-banner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stats-cards {
+                margin-top: 20px;
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .header {
+                padding: 0 15px;
+            }
+            
+            .search-box {
+                width: 200px;
+            }
+            
+            .user-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-container {
+                padding: 10px;
+            }
+            
+            .login-box {
+                border-radius: 16px;
+            }
+            
+            .brand-section, .login-section {
+                padding: 30px 20px;
+            }
+            
+            .brand-title {
+                font-size: 28px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .login-title {
+                font-size: 28px;
+            }
+            
+            .remember-forgot {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .forgot-password {
+                margin-top: 10px;
+            }
+            
+            .header {
+                padding: 0 10px;
+            }
+            
+            .header-logo-text {
+                display: none;
+            }
+            
+            .search-box {
+                width: 150px;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录界面 -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <!-- 左侧品牌区域 -->
+            <div class="brand-section">
+                <div>
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="logo-text">学习通</div>
+                    </div>
+                    
+                    <div class="brand-content">
+                        <h1 class="brand-title">开启智慧学习之旅</h1>
+                        <p class="brand-subtitle">连接知识，启迪未来。学习通为您提供一站式在线学习解决方案，覆盖全国超过2000所高校，服务千万师生。</p>
+                        
+                        <div class="features">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                                <div class="feature-text">海量课程资源，覆盖各学科领域</div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="feature-text">名师在线互动，实时解答学习疑问</div>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div class="feature-text">智能学习路径，个性化推荐内容</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    &copy; 2025 学习通 版权所有 | 版本 5.2.1
+                </div>
+            </div>
+            
+            <!-- 右侧登录区域 -->
+            <div class="login-section">
+                <div class="login-header">
+                    <h1 class="login-title">欢迎回来</h1>
+                    <p class="login-subtitle">请输入您的账号信息以继续使用学习通</p>
+                </div>
+                
+                <form class="login-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" for="username">账号</label>
+                        <div class="input-with-icon">
+                            <i class="input-icon fas fa-user"></i>
+                            <input type="text" id="username" class="form-control" placeholder="请输入手机号/学号/邮箱" autocomplete="username">
+                        </div>
+                        <div class="error-message" id="usernameError">
+                            <i class="fas fa-exclamation-circle"></i> 请输入账号信息
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="password">密码</label>
+                        <div class="input-with-icon">
+                            <i class="input-icon fas fa-lock"></i>
+                            <input type="password" id="password" class="form-control" placeholder="请输入密码" autocomplete="current-password">
+                        </div>
+                        <div class="error-message" id="passwordError">
+                            <i class="fas fa-exclamation-circle"></i> 密码不能少于6位
+                        </div>
+                    </div>
+                    
+                    <div class="remember-forgot">
+                        <div class="remember-me">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="rememberMe">
+                                <span class="checkmark"></span>
+                                记住我
+                            </label>
+                        </div>
+                        <a href="#" class="forgot-password" id="forgotPasswordLink">忘记密码？</a>
+                    </div>
+                    
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </button>
+                </form>
+                
+                <div class="divider">
+                    <span class="divider-text">或使用以下方式登录</span>
+                </div>
+                
+                <div class="social-login">
+                    <button class="social-btn qq" id="qqLoginBtn">
+                        <i class="fab fa-qq"></i> QQ登录
+                    </button>
+                    <button class="social-btn wechat" id="wechatLoginBtn">
+                        <i class="fab fa-weixin"></i> 微信登录
+                    </button>
+                    <button class="social-btn weibo" id="weiboLoginBtn">
+                        <i class="fab fa-weibo"></i> 微博登录
+                    </button>
+                </div>
+                
+                <div class="register-link">
+                    还没有学习通账号？<a href="#" id="registerLink">立即注册</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 主界面 -->
+    <div class="main-container" id="mainContainer">
+        <!-- 顶部导航栏 -->
+        <header class="header">
+            <div class="header-left">
+                <div class="header-logo">
+                    <div class="header-logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="header-logo-text">学习通</div>
+                </div>
+                
+                <div class="search-box">
+                    <i class="search-icon fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="搜索课程、资源、教师...">
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="header-icon" id="notificationIcon">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="header-icon" id="messageIcon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="header-icon" id="helpIcon">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                
+                <div class="user-profile" id="userProfile">
+                    <div class="user-avatar" id="userAvatar">王</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">王同学</div>
+                        <div class="user-role">学生 | 23虚拟现实技术(1)班</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 侧边栏 -->
+            <nav class="sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item">
+                        <a href="#" class="menu-link active" data-page="dashboard">
+                            <i class="menu-icon fas fa-home"></i>
+                            <span class="menu-text">首页</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link" data-page="courses">
+                            <i class="menu-icon fas fa-book"></i>
+                            <span class="menu-text">我的课程</span>
+                            <span class="menu-badge">8</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link" data-page="tasks">
+                            <i class="menu-icon fas fa-tasks"></i>
+                            <span class="menu-text">学习任务</span>
+                            <span class="menu-badge">5</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link" data-page="exams">
+                            <i class="menu-icon fas fa-file-alt"></i>
+                            <span class="menu-text">考试测验</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link" data-page="grades">
+                            <i class="menu-icon fas fa-chart-line"></i>
+                            <span class="menu-text">成绩分析</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link" data-page="resources">
+                            <i class="menu-icon fas fa-folder-open"></i>
+                            <span class="menu-text">学习资源</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link" data-page="discussions">
+                            <i class="menu-icon fas fa-comments"></i>
+                            <span class="menu-text">讨论交流</span>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="#" class="menu-link" data-page="settings">
+                            <i class="menu-icon fas fa-cog"></i>
+                            <span class="menu-text">系统设置</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- 内容区域 -->
+            <main class="content-area" id="contentArea">
+                <!-- 欢迎横幅 -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h1>早上好，王同学！</h1>
+                        <p>今天是2025年12月14日，您有2个待完成的任务和3个新通知</p>
+                    </div>
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">在学课程</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">学习时长(小时)</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">87%</div>
+                            <div class="stat-label">平均进度</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 进行中的课程 -->
+                <div class="section-title">
+                    <span>进行中的课程</span>
+                    <a href="#" class="view-all">查看全部 <i class="fas fa-chevron-right"></i></a>
+                </div>
+                
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- 课程卡片将通过JavaScript动态生成 -->
+                </div>
+                
+                <!-- 通知和最近活动 -->
+                <div class="info-grid">
+                    <!-- 通知 -->
+                    <div class="notifications-card">
+                        <div class="section-title">
+                            <span>最新通知</span>
+                            <a href="#" class="view-all">查看全部 <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                        
+                        <div class="notifications-list" id="notificationsList">
+                            <!-- 通知项将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 最近活动 -->
+                    <div class="activities-card">
+                        <div class="section-title">
+                            <span>最近活动</span>
+                            <a href="#" class="view-all">查看全部 <i class="fas fa-chevron-right"></i></a>
+                        </div>
+                        
+                        <div class="activities-list" id="activitiesList">
+                            <!-- 活动项将通过JavaScript动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <!-- 反馈消息 -->
+    <div class="feedback-message success" id="successMessage">
+        <div class="feedback-icon">
+            <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="feedback-content">
+            <h4>登录成功！</h4>
+            <p>欢迎回来，<span id="welcomeUsername">王同学</span>！正在为您跳转到学习通主页...</p>
+        </div>
+        <button class="close-feedback">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="feedback-message error" id="errorMessage">
+        <div class="feedback-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="feedback-content">
+            <h4>登录失败</h4>
+            <p>账号或密码格式不正确，请检查后重试。</p>
+        </div>
+        <button class="close-feedback">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <script>
+        // 课程数据
+        const coursesData = [
+            {
+                id: 1,
+                title: "认知心理学",
+                description: "探索人类认知过程的基本原理，包括知觉、注意、记忆、思维和语言等心理过程。",
+                category: "心理学",
+                image: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                progress: 75,
+                instructor: "李教授",
+                duration: "48课时",
+                students: 156
+            },
+            {
+                id: 2,
+                title: "虚拟现实技术与应用",
+                description: "学习VR/AR技术原理、开发工具和实践应用，涵盖Unity引擎和三维建模基础。",
+                category: "计算机科学",
+                image: "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
+                progress: 90,
+                instructor: "张教授",
+                duration: "60课时",
+                students: 89
+            },
+            {
+                id: 3,
+                title: "用户体验设计",
+                description: "掌握以用户为中心的设计方法，包括用户研究、原型设计和可用性测试。",
+                category: "设计",
+                image: "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
+                progress: 60,
+                instructor: "王教授",
+                duration: "36课时",
+                students: 203
+            },
+            {
+                id: 4,
+                title: "数据结构与算法",
+                description: "深入学习常见数据结构和算法的设计与分析，培养解决复杂问题的能力。",
+                category: "计算机科学",
+                image: "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
+                progress: 85,
+                instructor: "刘教授",
+                duration: "72课时",
+                students: 312
+            }
+        ];
+
+        // 通知数据
+        const notificationsData = [
+            {
+                id: 1,
+                type: "course",
+                title: "新课程资源已发布",
+                description: "《认知心理学》第5章课件和参考资料已上传",
+                time: "2小时前"
+            },
+            {
+                id: 2,
+                type: "deadline",
+                title: "作业提交提醒",
+                description: "《虚拟现实技术》项目报告提交截止日期为12月20日",
+                time: "5小时前"
+            },
+            {
+                id: 3,
+                type: "system",
+                title: "系统维护通知",
+                description: "12月15日凌晨2:00-4:00进行系统维护，期间可能无法访问",
+                time: "1天前"
+            },
+            {
+                id: 4,
+                type: "course",
+                title: "直播课程通知",
+                description: "《用户体验设计》本周三晚7:30有直播答疑课",
+                time: "2天前"
+            }
+        ];
+
+        // 活动数据
+        const activitiesData = [
+            {
+                id: 1,
+                icon: "fas fa-book",
+                title: "完成了课程学习",
+                description: "完成了《认知心理学》第4章的学习",
+                time: "今天 09:30"
+            },
+            {
+                id: 2,
+                icon: "fas fa-file-alt",
+                title: "提交了作业",
+                description: "提交了《数据结构与算法》第3次作业",
+                time: "昨天 16:45"
+            },
+            {
+                id: 3,
+                icon: "fas fa-comment",
+                title: "参与了讨论",
+                description: "在《虚拟现实技术》课程讨论区发表了回复",
+                time: "昨天 14:20"
+            },
+            {
+                id: 4,
+                icon: "fas fa-chart-line",
+                title: "查看了成绩",
+                description: "查看了《用户体验设计》期中考试成绩",
+                time: "前天 10:15"
+            }
+        ];
+
+        // DOM 元素
+        const loginContainer = document.getElementById('loginContainer');
+        const mainContainer = document.getElementById('mainContainer');
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const usernameError = document.getElementById('usernameError');
+        const passwordError = document.getElementById('passwordError');
+        const loginBtn = document.getElementById('loginBtn');
+        const successMessage = document.getElementById('successMessage');
+        const errorMessage = document.getElementById('errorMessage');
+        const welcomeUsername = document.getElementById('welcomeUsername');
+        const closeButtons = document.querySelectorAll('.close-feedback');
+        const coursesGrid = document.getElementById('coursesGrid');
+        const notificationsList = document.getElementById('notificationsList');
+        const activitiesList = document.getElementById('activitiesList');
+        const userAvatar = document.getElementById('userAvatar');
+        const userName = document.getElementById('userName');
+        
+        // 当前登录用户信息
+        let currentUser = null;
+
+        // 初始化页面
+        function initPage() {
+            renderCourses();
+            renderNotifications();
+            renderActivities();
+            setupEventListeners();
+            
+            // 检查本地存储中是否有记住的账号
+            const rememberedUsername = localStorage.getItem('rememberedUsername');
+            if (rememberedUsername) {
+                usernameInput.value = rememberedUsername;
+                document.getElementById('rememberMe').checked = true;
+                passwordInput.focus();
+            }
+        }
+
+        // 渲染课程卡片
+        function renderCourses() {
+            coursesGrid.innerHTML = '';
+            
+            coursesData.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <div class="course-image" style="background: ${course.image};">
+                        <div class="course-category">${course.category}</div>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">${course.title}</h3>
+                        <p class="course-description">${course.description}</p>
+                        <div class="course-meta">
+                            <div class="course-meta-item">
+                                <i class="fas fa-chalkboard-teacher"></i> ${course.instructor}
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-clock"></i> ${course.duration}
+                            </div>
+                            <div class="course-meta-item">
+                                <i class="fas fa-users"></i> ${course.students}人
+                            </div>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-info">
+                                <span>学习进度</span>
+                                <span>${course.progress}%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: ${course.progress}%"></div>
+                            </div>
+                        </div>
+                        <div class="course-actions">
+                            <button class="btn btn-secondary" onclick="continueCourse(${course.id})">
+                                <i class="fas fa-play-circle"></i> 继续学习
+                            </button>
+                            <button class="btn btn-primary" onclick="viewCourseDetails(${course.id})">
+                                <i class="fas fa-info-circle"></i> 课程详情
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                coursesGrid.appendChild(courseCard);
+            });
+        }
+
+        // 渲染通知列表
+        function renderNotifications() {
+            notificationsList.innerHTML = '';
+            
+            notificationsData.forEach(notification => {
+                const notificationItem = document.createElement('div');
+                notificationItem.className = 'notification-item';
+                notificationItem.innerHTML = `
+                    <div class="notification-icon ${notification.type}">
+                        <i class="fas fa-${notification.type === 'course' ? 'book' : notification.type === 'deadline' ? 'clock' : 'cog'}"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">${notification.title}</div>
+                        <div class="notification-desc">${notification.description}</div>
+                        <div class="notification-time">${notification.time}</div>
+                    </div>
+                `;
+                
+                notificationsList.appendChild(notificationItem);
+            });
+        }
+
+        // 渲染活动列表
+        function renderActivities() {
+            activitiesList.innerHTML = '';
+            
+            activitiesData.forEach(activity => {
+                const activityItem = document.createElement('div');
+                activityItem.className = 'activity-item';
+                activityItem.innerHTML = `
+                    <div class="activity-icon">
+                        <i class="${activity.icon}"></i>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.title}</div>
+                        <div class="activity-desc">${activity.description}</div>
+                        <div class="activity-time">${activity.time}</div>
+                    </div>
+                `;
+                
+                activitiesList.appendChild(activityItem);
+            });
+        }
+
+        // 验证用户名
+        function validateUsername() {
+            const username = usernameInput.value.trim();
+            
+            if (!username) {
+                usernameInput.classList.add('error');
+                usernameError.classList.add('show');
+                usernameError.innerHTML = '<i class="fas fa-exclamation-circle"></i> 请输入账号';
+                return false;
+            }
+            
+            // 简化验证：只要不为空即可
+            usernameInput.classList.remove('error');
+            usernameError.classList.remove('show');
+            return true;
+        }
+
+        // 验证密码
+        function validatePassword() {
+            const password = passwordInput.value;
+            
+            if (!password) {
+                passwordInput.classList.add('error');
+                passwordError.classList.add('show');
+                passwordError.innerHTML = '<i class="fas fa-exclamation-circle"></i> 请输入密码';
+                return false;
+            }
+            
+            if (password.length < 6) {
+                passwordInput.classList.add('error');
+                passwordError.classList.add('show');
+                passwordError.innerHTML = '<i class="fas fa-exclamation-circle"></i> 密码不能少于6位';
+                return false;
+            }
+            
+            passwordInput.classList.remove('error');
+            passwordError.classList.remove('show');
+            return true;
+        }
+
+        // 显示反馈消息
+        function showFeedback(messageElement, username = '') {
+            // 如果有用户名，更新欢迎信息
+            if (username) {
+                welcomeUsername.textContent = username;
+            }
+            
+            // 隐藏其他消息
+            document.querySelectorAll('.feedback-message').forEach(msg => {
+                msg.classList.remove('show');
+            });
+            
+            // 显示当前消息
+            messageElement.classList.add('show');
+            
+            // 如果是成功消息，3秒后自动隐藏
+            if (messageElement === successMessage) {
+                setTimeout(() => {
+                    messageElement.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        // 模拟登录请求
+        function simulateLogin(username, password) {
+            // 显示加载状态
+            loginBtn.classList.add('loading');
+            loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 登录中...';
+            
+            // 模拟网络请求延迟
+            setTimeout(() => {
+                // 只要格式验证通过，就登录成功
+                currentUser = {
+                    username: username,
+                    name: '王同学',
+                    avatarText: '王'
+                };
+                
+                // 更新用户信息
+                userAvatar.textContent = currentUser.avatarText;
+                userName.textContent = currentUser.name;
+                
+                // 更新欢迎横幅中的用户名
+                document.querySelector('.welcome-text h1').innerHTML = `早上好，${currentUser.name}！`;
+                
+                showFeedback(successMessage, currentUser.name);
+                
+                // 如果是记住我，保存到本地存储
+                const rememberMe = document.getElementById('rememberMe').checked;
+                if (rememberMe) {
+                    localStorage.setItem('rememberedUsername', username);
+                } else {
+                    localStorage.removeItem('rememberedUsername');
+                }
+                
+                // 延迟跳转到主界面
+                setTimeout(() => {
+                    loginContainer.classList.add('hidden');
+                    mainContainer.classList.add('active');
+                    
+                    // 恢复登录按钮
+                    loginBtn.classList.remove('loading');
+                    loginBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> 登录';
+                }, 1500);
+            }, 1500);
+        }
+
+        // 设置事件监听器
+        function setupEventListeners() {
+            // 表单提交事件
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const isUsernameValid = validateUsername();
+                const isPasswordValid = validatePassword();
+                
+                if (isUsernameValid && isPasswordValid) {
+                    const username = usernameInput.value.trim();
+                    const password = passwordInput.value;
+                    
+                    simulateLogin(username, password);
+                } else {
+                    // 显示错误消息
+                    showFeedback(errorMessage);
+                }
+            });
+            
+            // 实时验证
+            usernameInput.addEventListener('blur', validateUsername);
+            passwordInput.addEventListener('blur', validatePassword);
+            
+            // 输入时清除错误状态
+            usernameInput.addEventListener('input', function() {
+                if (this.classList.contains('error')) {
+                    this.classList.remove('error');
+                    usernameError.classList.remove('show');
+                }
+            });
+            
+            passwordInput.addEventListener('input', function() {
+                if (this.classList.contains('error')) {
+                    this.classList.remove('error');
+                    passwordError.classList.remove('show');
+                }
+            });
+            
+            // 第三方登录按钮事件
+            document.getElementById('qqLoginBtn').addEventListener('click', function() {
+                alert('即将跳转到QQ授权页面，实际应用中会调用QQ登录API');
+            });
+            
+            document.getElementById('wechatLoginBtn').addEventListener('click', function() {
+                alert('即将跳转到微信授权页面，实际应用中会调用微信登录API');
+            });
+            
+            document.getElementById('weiboLoginBtn').addEventListener('click', function() {
+                alert('即将跳转到微博授权页面，实际应用中会调用微博登录API');
+            });
+            
+            // 关闭反馈消息
+            closeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.parentElement.classList.remove('show');
+                });
+            });
+            
+            // 忘记密码链接
+            document.getElementById('forgotPasswordLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('密码找回功能：请输入注册时使用的手机号或邮箱，系统将发送重置链接。');
+            });
+            
+            // 注册链接
+            document.getElementById('registerLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('注册功能：请填写手机号、验证码、设置密码完成注册。');
+            });
+            
+            // 侧边栏菜单点击事件
+            document.querySelectorAll('.menu-link').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有活动的菜单项
+                    document.querySelectorAll('.menu-link').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    
+                    // 添加活动类到当前点击的菜单项
+                    this.classList.add('active');
+                    
+                    // 这里可以添加切换页面内容的逻辑
+                    const page = this.getAttribute('data-page');
+                    console.log(`切换到页面: ${page}`);
+                });
+            });
+            
+            // 顶部导航图标点击事件
+            document.getElementById('notificationIcon').addEventListener('click', function() {
+                alert('显示通知列表，实际应用中会弹出通知面板');
+            });
+            
+            document.getElementById('messageIcon').addEventListener('click', function() {
+                alert('显示消息中心，实际应用中会跳转到消息页面');
+            });
+            
+            document.getElementById('helpIcon').addEventListener('click', function() {
+                alert('打开帮助中心，实际应用中会跳转到帮助页面');
+            });
+            
+            // 用户资料点击事件
+            document.getElementById('userProfile').addEventListener('click', function() {
+                alert('显示用户菜单：个人资料、设置、退出登录等选项');
+            });
+            
+            // 搜索框回车事件
+            document.querySelector('.search-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    alert(`搜索关键词: ${this.value}，实际应用中会跳转到搜索结果页面`);
+                }
+            });
+        }
+
+        // 课程相关函数
+        function continueCourse(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (course) {
+                alert(`继续学习《${course.title}》，实际应用中会跳转到课程学习页面`);
+            }
+        }
+
+        function viewCourseDetails(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (course) {
+                alert(`查看《${course.title}》课程详情，实际应用中会跳转到课程详情页面`);
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
